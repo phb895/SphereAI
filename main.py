@@ -22,14 +22,12 @@ args = parser.parse_args()
 
 def main():
     print("Hello from spheregpt!")
+    messages = [
+        {"role": "user", "content": args.user_prompt},
+    ]
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": args.user_prompt,
-            }
-        ],
+        messages=messages,
     )
     if response.usage == None:
         raise RuntimeError("API request failed. Please retry later.")
