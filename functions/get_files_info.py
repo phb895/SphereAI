@@ -7,9 +7,19 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
         valid_target_dir = os.path.commonpath([abspath, target_dir]) == abspath
         if valid_target_dir == False:
             return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
-        if os.path.isdir(directory) == False:
+        if os.path.isdir(target_dir) == False:
             return f'Error: "{directory}" is not a directory'
-        if valid_target_dir == True:
-            return f'Success: "{directory}" is within the working directory'
+        dir_entries : list = os.listdir(target_dir)
+        print(dir_entries)
+        dir_str_list = list()
+        for entry in dir_entries:
+            entry_path = os.path.join(target_dir, entry)
+            file_size = os.path.getsize(entry_path)
+            is_dir = os.path.isdir(entry_path)
+            entry_str = f"- {entry}: file_size={file_size} bytes, is_dir={is_dir}"
+            dir_str_list.append(entry_str)
+        dir_str_final = "\n".join(dir_str_list)
+        return dir_str_final
+
     except Exception as e:
         return f"Error: {e}"
